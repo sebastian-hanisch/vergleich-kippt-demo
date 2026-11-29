@@ -427,7 +427,7 @@ Nicht im Test, nur Messung dieser README: die Rechenzeiten und die Laufzeit der 
 
 ## Tests
 
-235 Tests (`python -m pytest tests -q`), Laufzeit beim Bau 96 bis 131 Sekunden mit vier Prozessen (`-n 4`, drei Läufe auf einer mitbenutzten Maschine; in einem Prozess nicht gemessen); die Zeiten sind Messungen dieser README, kein Test.
+240 Tests (`python -m pytest tests -q`), Laufzeit beim Bau 96 bis 131 Sekunden mit vier Prozessen (`-n 4`, drei Läufe auf einer mitbenutzten Maschine; in einem Prozess nicht gemessen); die Zeiten sind Messungen dieser README, kein Test.
 
 | Art | Datei | Tests |
 |---|---|---|
@@ -442,7 +442,7 @@ Nicht im Test, nur Messung dieser README: die Rechenzeiten und die Laufzeit der 
 | Eingefrorene Messreihen: Aufbau, Stimmigkeit, Stichproben neu gerechnet, Pool-Erwartung gegen einen zweiten Zufallsstrom | `tests/test_data.py` | 23 |
 | Claims: Zahlen und Tabellen der README | `tests/test_claims.py` | 16 |
 | Verdikte an handgesetzten Werten | `tests/test_verdicts.py` | 9 |
-| App: Smoke-Test der Vorlage, Szenarien je Preset, Layout, Presets, Footer, Laufzeit-Importe, Neuladen der Module | `tests/test_app.py`, `tests/test_app_szenarien.py`, `tests/test_layout.py`, `tests/test_presets.py`, `tests/test_footer.py`, `tests/test_runtime_imports.py`, `tests/test_modul_frisch.py` | 3 + 18 + 22 + 7 + 2 + 1 + 7 |
+| App: Smoke-Test der Vorlage, Szenarien je Preset, Layout, Presets, Footer, Laufzeit-Importe, Neuladen der Module | `tests/test_app.py`, `tests/test_app_szenarien.py`, `tests/test_layout.py`, `tests/test_presets.py`, `tests/test_footer.py`, `tests/test_runtime_imports.py`, `tests/test_modul_frisch.py` | 3 + 18 + 22 + 7 + 2 + 1 + 12 |
 
 Exakt gerechnete Größen (Zugzahlen, Brüche der Handbeispiele, Verteilung von U) werden exakt verglichen, Gleitkommagrößen mit relativer Toleranz 1e-9, Zufallsanteile als Band mit Standardfehler. Die Tabellen der README werden gegen die eingefrorenen Dateien verglichen, nicht neu gemessen; neu gerechnet werden nur Stichproben der Läufe (als Band: mindestens 90 % der Läufe gleich). Es gibt keine Mutationstests. Was die Tests nicht prüfen: die Messreihen als Ganzes und die Darstellung im Browser.
 

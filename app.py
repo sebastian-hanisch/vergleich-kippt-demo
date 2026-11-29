@@ -13,6 +13,11 @@ import time
 import pandas as pd
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
+import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import vgk_compare as V
 import vgk_constants as C
 import vgk_daten as D
@@ -25,9 +30,7 @@ import vgk_rangtest as R
 import vgk_texts as T
 import vgk_visualization as viz
 
-import modul_frisch
-
-modul_frisch.aktualisieren(__file__)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Ehrlicher Vergleich – Sebastian Hanisch", layout="wide")
 
