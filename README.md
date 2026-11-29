@@ -1,5 +1,7 @@
 # Ehrlicher Vergleich: wann kippt die Rangfolge? – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-vergleich-kippt-demo.streamlit.app/)**
+
 Achte Demo der Reihe „Landschaften, Einstellung und Vergleich“ (Bereich Optimierung, Feld „Metaheuristiken und Suche“). Sie vergleicht eigene Umsetzungen von Suchverfahren auf erfundenen Lieferrouten (Rundtour, euklidisch, 2-opt) und fragt nicht, welches Verfahren das beste ist, sondern **was hinter dem Satz „A ist besser als B“ steht**. Die Demos „Wann lohnt Auswählen?“ und „Einstellen lohnt“ der Reihe lassen eine Annahme stehen: dass „A liegt vor B“ nach einer Messung eine Eigenschaft der Verfahren sei (sie wählen nach einem Etikett oder einer Einstellung aus einer Läufegruppe, in einem Maß, mit einer Zählweise). Diese Demo hebt die Annahme auf und zeigt, welche Teile der Aussage an der **Messung** hängen. Zur Demo „Die Nachbarschaft ändert die Landschaft“ ist sie ein Kontrast: Jene besitzt die Definitionen der Zählweisen und den Umschalter; diese rechnet nur in der Zählweise „voll“ und zitiert von dort.
 
 Alle Instanzen sind erfunden (keine reale Datenquelle), alle Verfahren sind eigene Umsetzungen. Nichts an den Aussagen ist neu: Dass Rangfolgen von Suchverfahren an Läufezahl, Maß, Budget und Abstimmung hängen, ist Lehrbuch- und Forschungswissen (Quellen unten). Neu ist nur, dass es sich hier mit Zähleinheiten nachrechnen lässt. Aussagen darüber, welches Verfahren man auswählen sollte, macht diese Demo nicht; solche Aussagen sind in der ganzen Reihe als nicht gesichert gekennzeichnet.
@@ -71,7 +73,7 @@ Die Maße einer Läufegruppe:
 
 **Rangfolge und Kippen.** Die Rangfolge einer Instanz ist der Vektor der Ränge der Verfahren nach einem Maß; Gleichstände (gleiche Maßwerte nach Runden auf neun Stellen) bekommen mittlere Ränge. Zwei Bedingungen **kippen** die Rangfolge einer Instanz, wenn die Rangvektoren verschieden sind. Für ein Paar von Verfahren gibt es zwei Zählungen: **verschieden** (ein Gleichstand in nur einer Gruppe zählt mit) und **strikt entgegengesetzt** (jede Gruppe sieht ein anderes Verfahren vorn). Zähleinheiten: Anteil der Instanzen oder Anteil der Gruppenpaare je Instanz, gemittelt über die Instanzen. Vorab festgelegte Lesehilfe ohne Prüfwert: unter 10 % stabil, bis 30 % gemischt, darüber instabil.
 
-**Rangtest.** Mann-Whitney-U, zweiseitig, Niveau 0,05, als Normalnäherung mit Stetigkeits- und Gleichstandskorrektur, selbst geschrieben (`vgk_rangtest.py`); dieselbe Variante rechnet `scipy.stats.mannwhitneyu` mit `method="asymptotic"`, scipy ist nur in den Tests das Orakel. Sind alle Werte gleich, ist p = 1. Bonferroni: Schwelle 0,05 / m. Gleichstand heißt hier: gleiche Tourlänge nach Runden auf 0,001.
+**Rangtest.** Mann-Whitney-U, zweiseitig, Niveau 0,05, als Normalnäherung mit Stetigkeits- und Gleichstandskorrektur, ohne Fremdpaket geschrieben (`vgk_rangtest.py`); dieselbe Variante rechnet `scipy.stats.mannwhitneyu` mit `method="asymptotic"`, scipy ist nur in den Tests das Orakel. Sind alle Werte gleich, ist p = 1. Bonferroni: Schwelle 0,05 / m. Gleichstand heißt hier: gleiche Tourlänge nach Runden auf 0,001.
 
 Die Formeln (Lücke, Kendall τ_b, Kippformel, Varianz mit Gleichstandskorrektur, Mehrfachtest) stehen im Expander „📐 Mathematische Formulierung“ der App.
 
@@ -503,4 +505,4 @@ Gebaut mit Streamlit, Plotly, pandas und NumPy.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Landschaften: Rauigkeit bis Verfahrenswahl](https://sebastianhanisch.net/konzepte-landschaften-einstellung-vergleich.html).

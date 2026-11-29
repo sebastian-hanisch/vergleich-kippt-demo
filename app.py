@@ -100,10 +100,24 @@ herauskommt, wenn man nur neu würfelt, das Maß wechselt, die Einstellung ände
 Sie ist das achte Stück der Reihe „Landschaften, Einstellung und Vergleich“ und hebt eine Annahme der Stücke über das Auswählen und das Einstellen von Verfahren auf:
 dass „A liegt vor B“ nach einer Messung eine Eigenschaft der Verfahren sei. Nichts davon ist neu; neu ist nur, dass es sich hier mit Zähleinheiten nachrechnen lässt.
 
+Eine Erklärung ohne Formeln steht im Expander **💬 In einfachen Worten**.
+
 Weiter unten: fünf Abschnitte **🔬 Experiment**, **🚧 Wo die Annahmen enden** und die Expander **Was in der Aussage stehen muss**, **No-Free-Lunch im Kleinen** und **📐 Mathematische Formulierung**.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vergleich-kippt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+„Verfahren A ist besser als Verfahren B“ klingt wie ein Urteil über die Verfahren. Es ist aber das Ergebnis einer Messung, und die hat Stellschrauben: wie viele Läufe zusammengefasst werden, nach welchem Maß verglichen wird, wie die Verfahren eingestellt sind, wie viel Rechenbudget sie haben und wie viele Tests gemacht werden.
+
+Die Demo rechnet das an erfundenen Lieferrouten nach. Sie zeigt, wie oft die Rangfolge schon durch neues Würfeln, ein anderes Maß oder eine andere Einstellung kippt, dass auch ein anderes Budget sie ändert und wie oft viele Einzeltests einen Unterschied finden, den es nicht gibt. Welches Verfahren man nehmen sollte, sagt sie nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/vergleich-kippt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert ein ehrlicher Vergleich", expanded=True):
     st.markdown(
@@ -331,6 +345,28 @@ with st.expander("No-Free-Lunch im Kleinen (alle 81 Funktionen aufgezählt)"):
                "Dass der Satz genau für Klassen gilt, die unter solchen Vertauschungen abgeschlossen sind, stammt aus Sekundärquellen (nicht gelesen).")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vergleich-kippt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Verfahren, die auf erfundenen Rundtouren (Instanzen) je mehrere Läufe machen. Gesucht ist keine beste Tour, sondern wie fest die Rangfolge der Verfahren ist und wie oft ein Test einen Unterschied findet, den es nicht gibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $L^{*}_i$ | beste bekannte Länge der Instanz $i$ (nicht als optimal bewiesen) |
+| $g$ | Lücke eines Laufs in Prozent |
+| $r$ | Läufe je Gruppe |
+| $m$ | Zahl der Tests (Instanzen) |
+| $U$ | Statistik des Rangtests: Paare (x, y) mit x größer als y, Gleichstände halb |
+| $t_j$ | Größe der j-ten Gruppe gleicher Werte unter den $2r$ Werten eines Tests |
+| $\delta, s_1, s_2$ | Unterschied der mittleren Lücken zweier Verfahren und die Standardabweichungen ihrer Läufe |
+| $\Phi$ | Verteilungsfunktion der Standardnormalverteilung |
+| $C, D, T_a, T_b$ | gleich geordnete Paare, entgegengesetzt geordnete Paare und Paare mit Gleichstand nur in $a$ bzw. nur in $b$ |
+| $p_i$ | Wahrscheinlichkeit, mit der der Test auf Instanz $i$ verwirft, obwohl es keinen Unterschied gibt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/vergleich-kippt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** Gegeben sind Verfahren $v = 1, \dots, k$, Instanzen $i$ und je Verfahren und Instanz Läufe mit Tourlängen $L_{v,i,1}, \dots, L_{v,i,r}$ nach einem Budget von $B$ Auswertungen. Gesucht ist keine beste Tour, sondern die Antwort auf die Frage, wie fest die Rangfolge der Verfahren ist.
@@ -388,5 +424,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Landschaften: Rauigkeit bis Verfahrenswahl](https://sebastianhanisch.net/konzepte-landschaften-einstellung-vergleich.html)."
 )
