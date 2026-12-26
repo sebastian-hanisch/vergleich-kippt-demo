@@ -4,7 +4,7 @@
 
 Achte Demo der Reihe „Landschaften, Einstellung und Vergleich“ (Bereich Optimierung, Feld „Metaheuristiken und Suche“). Sie vergleicht eigene Umsetzungen von Suchverfahren auf erfundenen Lieferrouten (Rundtour, euklidisch, 2-opt) und fragt nicht, welches Verfahren das beste ist, sondern **was hinter dem Satz „A ist besser als B“ steht**. Die Demos „Wann lohnt Auswählen?“ und „Einstellen lohnt“ der Reihe lassen eine Annahme stehen: dass „A liegt vor B“ nach einer Messung eine Eigenschaft der Verfahren sei (sie wählen nach einem Etikett oder einer Einstellung aus einer Läufegruppe, in einem Maß, mit einer Zählweise). Diese Demo hebt die Annahme auf und zeigt, welche Teile der Aussage an der **Messung** hängen. Zur Demo „Die Nachbarschaft ändert die Landschaft“ ist sie ein Kontrast: Jene besitzt die Definitionen der Zählweisen und den Umschalter; diese rechnet nur in der Zählweise „voll“ und zitiert von dort.
 
-Alle Instanzen sind erfunden (keine reale Datenquelle), alle Verfahren sind eigene Umsetzungen. Nichts an den Aussagen ist neu: Dass Rangfolgen von Suchverfahren an Läufezahl, Maß, Budget und Abstimmung hängen, ist Lehrbuch- und Forschungswissen (Quellen unten). Neu ist nur, dass es sich hier mit Zähleinheiten nachrechnen lässt. Aussagen darüber, welches Verfahren man auswählen sollte, macht diese Demo nicht; solche Aussagen sind in der ganzen Reihe als nicht gesichert gekennzeichnet.
+Alle Instanzen sind erfunden (keine reale Datenquelle), alle Verfahren sind eigene Umsetzungen. Die Demo beansprucht keine neue Aussage; wie sich Budget und Leistungsmaß auf den Vergleich von Suchverfahren auswirken, untersuchen etwa Vermetten u. a. (Quellen unten). Neu ist nur, dass es sich hier mit Zähleinheiten nachrechnen lässt. Aussagen darüber, welches Verfahren man auswählen sollte, macht diese Demo nicht; solche Aussagen sind in der ganzen Reihe als nicht gesichert gekennzeichnet.
 
 ## Kernfrage
 
@@ -482,15 +482,15 @@ Exakt gerechnete Größen (Zugzahlen, Brüche der Handbeispiele, Verteilung von 
 * **Maße „Fläche“ und „Anteil ≤ 2 %“ für das Quartett,** Läufegruppen und Mehrfachtest am Quartett: nicht gemessen.
 * **Steilster Abstieg, andere Zugreihenfolgen, andere Nachbarschaften** (Or-opt, 3-opt): nicht gemessen; dazu die Demo „Die Nachbarschaft ändert die Landschaft“.
 * **LKH, EAX, Concorde** sind nicht verwendet; über sie sagt die Demo nichts.
-* **Die Präzisierung des No-Free-Lunch-Satzes** auf unter Permutation abgeschlossene Funktionsmengen ist nur im Kleinen nachgerechnet, die Quelle dazu nicht gelesen.
+* **Die Präzisierung des No-Free-Lunch-Satzes** auf unter Permutation abgeschlossene Funktionsmengen (Igel und Toussaint, Theorem 2) beweist die Demo nicht; sie zeigt für zwei Verfahren die Verteilungen auf den wählbaren Klassen.
 * **PDF-Export:** nicht enthalten. **Kein Mutationstest.**
 
 ## Quellen
 
-* D. H. Wolpert, W. G. Macready, „No Free Lunch Theorems for Optimization“, IEEE Transactions on Evolutionary Computation 1(1), 1997, 67–82. **Gelesen:** Abstract und Einleitung. Sinngemäß: Gemittelt über alle Optimierungsprobleme ist die Durchschnittsleistung je zweier Verfahren gleich.
-* C. Igel, M. Toussaint (2003, Information Processing Letters 86, 317–321) zur Präzisierung auf unter Permutation abgeschlossene Funktionsmengen: **nicht gelesen**, nur aus Sekundärquellen bekannt.
-* D. Vermetten u. a., arXiv 2402.09800 (2024): „Large-scale Benchmarking of Metaphor-based Optimization Heuristics“ (Vermetten, Doerr, Wang, Kononova, Bäck): 294 metapherbasierte Implementierungen auf den BBOB-Testfunktionen (stetige Testfunktionen, nicht Rundtouren); untersucht, wie sich Budget und Leistungsmaß auf den Vergleich auswirken. **Gelesen:** Zusammenfassung und ein Auszug; nicht auf Rundtouren übertragen.
-* Die Ursprungsarbeiten zu Mann-Whitney, Bonferroni, Kendall τ, 2-opt, Simulated Annealing, Iterated Local Search und memetischen Algorithmen sind **nicht gelesen** und deshalb nicht zitiert; die Namen sind die der Lehrbücher.
+* C. Igel, M. Toussaint, „Recent Results on No-Free-Lunch Theorems for Optimization“, [arXiv:cs/0303032](https://arxiv.org/abs/cs/0303032) (2003). **Gelesen:** Theoreme 1, 2 und 6. Über alle Funktionen eines endlichen Suchraums haben je zwei Verfahren ohne Wiederholung dieselbe mittlere Leistung (Theorem 1); für eine gleich gewichtete Teilmenge gilt das für alle Verfahren, jede Zahl von Auswertungen und jedes Leistungsmaß genau dann, wenn sie unter Permutation abgeschlossen ist (Theorem 2); für beliebige Wahrscheinlichkeiten nennt Theorem 6 die Bedingung.
+* D. H. Wolpert, W. G. Macready, „No Free Lunch Theorems for Optimization“, IEEE Transactions on Evolutionary Computation 1(1), 1997, 67–82; hier nach Igel und Toussaint zitiert.
+* D. Vermetten u. a., arXiv 2402.09800 (2024): „Large-scale Benchmarking of Metaphor-based Optimization Heuristics“ (Vermetten, Doerr, Wang, Kononova, Bäck): 294 Implementierungen auf den BBOB-Testfunktionen (stetige Testfunktionen, nicht Rundtouren), davon 282 aus vier Python-Bibliotheken und 12 Vergleichsverfahren; untersucht, wie sich Budget und Leistungsmaß auf den Vergleich auswirken. **Gelesen:** Zusammenfassung, Aufbau der Messung, Abschnitte zum festen Budget und zur Diskussion; nicht auf Rundtouren übertragen.
+* Mann-Whitney, Bonferroni, Kendall τ, 2-opt, Simulated Annealing, Iterated Local Search und memetische Algorithmen stehen hier mit ihren Lehrbuchnamen; ihre Ursprungsarbeiten werden nicht zitiert.
 
 ## Lokal ausführen
 

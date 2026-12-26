@@ -332,8 +332,8 @@ with st.expander("Was in der Aussage stehen muss (Checkliste, mit zitierten Zahl
 
 with st.expander("No-Free-Lunch im Kleinen (alle 81 Funktionen aufgezählt)"):
     st.markdown("Suchraum {0, 1, 2, 3}, Werte {0, 1, 2} (kleiner ist besser), alle 3⁴ = 81 Funktionen. **Verfahren A** tastet von links nach rechts ab. **Verfahren B** beginnt bei Punkt 3, "
-                "geht bei Wert 0 zum Punkt 2, sonst zum Punkt 0, danach zum kleinsten noch nicht besuchten Punkt. Der Satz von Wolpert und Macready (1997) sagt: gemittelt über **alle** "
-                "Funktionen leisten je zwei Verfahren dasselbe. Er dient hier als Rahmen (ohne Annahmen über die Klasse keine Vorhersage), nicht als Erklärung für die Messungen oben.")
+                "geht bei Wert 0 zum Punkt 2, sonst zum Punkt 0, danach zum kleinsten noch nicht besuchten Punkt. Der Satz von Wolpert und Macready (1997, zitiert nach Igel und Toussaint 2003) sagt: gemittelt über **alle** "
+                "Funktionen leisten je zwei Verfahren, die keinen Punkt zweimal besuchen, dasselbe. Er dient hier als Rahmen (ohne Annahmen über die Klasse keine Vorhersage), nicht als Erklärung für die Messungen oben.")
     nfl_klasse = st.selectbox("Klasse der Funktionen", N.KLASSEN, key="nfl_klasse", format_func=lambda k: N.KLASSEN_TEXT[k])
     nfl_m = st.slider("Auswertungen m", 1, 4, 2, key="nfl_m")
     vert_a, vert_b = N.verteilung_minimum("A", nfl_klasse, nfl_m), N.verteilung_minimum("B", nfl_klasse, nfl_m)
@@ -342,7 +342,7 @@ with st.expander("No-Free-Lunch im Kleinen (alle 81 Funktionen aufgezählt)"):
     art, text = ev.verdict_nfl(nfl_klasse, nfl_m, vert_a, vert_b)
     getattr(st, art)(text)
     st.caption(f"Die Klasse hat {len(N.klasse(nfl_klasse))} Funktionen; durch Vertauschen der Punkte entstehen daraus {N.abschluss_unter_permutation(nfl_klasse)}. "
-               "Dass der Satz genau für Klassen gilt, die unter solchen Vertauschungen abgeschlossen sind, stammt aus Sekundärquellen (nicht gelesen).")
+               "Bei gleich gewichteten Funktionen leisten alle solchen Verfahren genau dann bei jeder Zahl von Auswertungen und jedem Leistungsmaß im Mittel dasselbe, wenn die Klasse unter diesen Vertauschungen abgeschlossen ist (Igel und Toussaint 2003, Theorem 2).")
 
 with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vergleich-kippt-erklaert.json, nicht von Hand ändern)
@@ -369,18 +369,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Gegeben und gesucht.** Gegeben sind Verfahren $v = 1, \dots, k$, Instanzen $i$ und je Verfahren und Instanz Läufe mit Tourlängen $L_{v,i,1}, \dots, L_{v,i,r}$ nach einem Budget von $B$ Auswertungen. Gesucht ist keine beste Tour, sondern die Antwort auf die Frage, wie fest die Rangfolge der Verfahren ist.
-
-| Symbol | Bedeutung |
-|---|---|
-| $L^{*}_i$ | beste bekannte Länge der Instanz $i$ (nicht als optimal bewiesen) |
-| $g$ | Lücke eines Laufs in Prozent |
-| $r$ | Läufe je Gruppe |
-| $m$ | Zahl der Tests (Instanzen) |
-| $U$ | Statistik des Rangtests: Paare (x, y) mit x größer als y, Gleichstände halb |
-| $t_j$ | Größe der j-ten Gruppe gleicher Werte unter den $2r$ Werten eines Tests |
-| $\delta, s_1, s_2$ | Unterschied der mittleren Lücken zweier Verfahren und die Standardabweichungen ihrer Läufe |
-| $\Phi$ | Verteilungsfunktion der Standardnormalverteilung |
+**Bezeichnungen.** Verfahren $v = 1, \dots, k$, Instanzen $i$, je Verfahren und Instanz Läufe mit Tourlängen $L_{v,i,1}, \dots, L_{v,i,r}$ nach einem Budget von $B$ Auswertungen.
 
 **Lücke.**
 
@@ -416,7 +405,7 @@ Ohne Gleichstände ist $p_i$ für alle Instanzen gleich und folgt exakt aus der 
 
 Das ist kein Optimierungsmodell, sondern die Liste der Rechenregeln dieser Seite; die Verfahren selbst stehen in der Erklärtabelle oben.
 
-**Literatur.** D. H. Wolpert, W. G. Macready, „No Free Lunch Theorems for Optimization“, IEEE Transactions on Evolutionary Computation 1(1), 1997, 67–82 (gelesen: Abstract und Einleitung). Die Präzisierung auf unter Permutation abgeschlossene Funktionsmengen (Igel und Toussaint 2003) ist nicht gelesen.
+**Literatur.** C. Igel, M. Toussaint, „Recent Results on No-Free-Lunch Theorems for Optimization“, arXiv:cs/0303032 (2003), gelesen: Theoreme 1, 2 und 6. D. H. Wolpert, W. G. Macready, „No Free Lunch Theorems for Optimization“, IEEE Transactions on Evolutionary Computation 1(1), 1997, 67–82, hier nach Igel und Toussaint zitiert.
         """
     )
 
